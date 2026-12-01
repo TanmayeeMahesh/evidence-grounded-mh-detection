@@ -1,0 +1,246 @@
+{
+  "pipeline_version": "3.1.0",
+  "config_hash": "546e3f254a3f",
+  "run_utc": "2026-11-25T14:04:20+00:00",
+  "documents": 85,
+  "evidence_documents": 61,
+  "evidence_role_counts": {
+    "primary": 38,
+    "secondary": 23,
+    "excluded": 11,
+    "excluded_qc": 10,
+    "excluded_duplicate": 3
+  },
+  "tier_counts": {
+    "B1_national_public_info": 36,
+    "C_nongov_professional_academic": 24,
+    "B2_local_nhs_leaflet": 9,
+    "A_guideline": 9,
+    "D_commercial_private": 5,
+    "R_research_article": 2
+  },
+  "removals_by_rule": {
+    "C2_pdf_edges": 823,
+    "C7_hyphen_join": 118,
+    "C4_toc_leaders": 116,
+    "C5_template": 106,
+    "C3_boilerplate": 14,
+    "C6_sections": 10,
+    "C6_section_kept": 1
+  },
+  "qc_blocking_documents": [
+    "MH-00057",
+    "MH-00059",
+    "MH-00060",
+    "MH-00062",
+    "MH-00064",
+    "MH-00067",
+    "MH-00069",
+    "MH-00071",
+    "MH-00075",
+    "MH-00076"
+  ],
+  "duplicates": {
+    "MH-00052": "MH-00001",
+    "MH-00030": "MH-00054",
+    "MH-00073": "MH-00051"
+  },
+  "id_continuity": {
+    "match": 81
+  },
+  "evidence_words": 269752,
+  "evidence_words_per_document": {
+    "mean": 4422.2,
+    "median": 2049.0,
+    "min": 14,
+    "max": 66182
+  },
+  "config": {
+    "base_dir": "/content/drive/MyDrive/P3_NLP/mental_health_corpus",
+    "output_name": "corpus_v3",
+    "supported_ext": [
+      ".pdf",
+      ".html",
+      ".htm",
+      ".txt"
+    ],
+    "seed_corpus_csv": "outputs/21_final_screened_corpus_81.csv",
+    "metadata_sources": {
+      "assignment1": {
+        "paths": [
+          "metadata/assignment1_source_manifest.csv",
+          "metadata/assignment1/source_manifest.csv",
+          "metadata/source_manifest.csv"
+        ],
+        "join": [
+          "filename",
+          "doc_id_prefix"
+        ]
+      },
+      "ahmed": {
+        "paths": [
+          "metadata/ahmed/corpus_metadata.csv",
+          "metadata/corpus_metadata.csv"
+        ],
+        "join": [
+          "stem"
+        ]
+      },
+      "jeromi": {
+        "paths": [
+          "metadata/jeromi/sources.csv",
+          "metadata/sources.csv"
+        ],
+        "join": [
+          "doc_id_eq_stem"
+        ]
+      }
+    },
+    "meta_columns": {
+      "title": [
+        "title"
+      ],
+      "organization": [
+        "organization",
+        "organisation",
+        "publisher"
+      ],
+      "source_url": [
+        "source_url",
+        "url",
+        "landing_page_url"
+      ],
+      "topic": [
+        "topics",
+        "topic"
+      ],
+      "document_type": [
+        "document_type"
+      ],
+      "publication_date": [
+        "publication_date",
+        "last_updated_date"
+      ]
+    },
+    "tier_domains": {
+      "A_guideline": [
+        "nice.org.uk",
+        "uspreventiveservicestaskforce.org",
+        "healthquality.va.gov"
+      ],
+      "B1_national_public_info": [
+        "nimh.nih.gov",
+        "who.int",
+        "nhs.uk",
+        "ptsd.va.gov",
+        "medlineplus.gov",
+        "samhsa.gov",
+        "omh.ny.gov",
+        "cdc.gov",
+        "nih.gov",
+        "gov.uk"
+      ],
+      "D_commercial_private": [
+        "foundationsfamilycounseling.com",
+        "firstpsychology.co.uk",
+        "nyp.aetna.com",
+        "getselfhelp.co.uk"
+      ]
+    },
+    "local_nhs_suffix": ".nhs.uk",
+    "default_tier": "C_nongov_professional_academic",
+    "evidence_role_by_tier": {
+      "A_guideline": "primary",
+      "B1_national_public_info": "primary",
+      "B2_local_nhs_leaflet": "primary",
+      "C_nongov_professional_academic": "secondary",
+      "D_commercial_private": "excluded",
+      "R_research_article": "excluded",
+      "U_unknown_source": "needs_review"
+    },
+    "pdf_edge_lines": 5,
+    "pdf_edge_min_share": 0.4,
+    "template_min_docs": 3,
+    "template_max_words": 15,
+    "template_edge_share": 0.2,
+    "references_min_position": 0.5,
+    "references_min_citation_share": 0.5,
+    "boilerplate_patterns": [
+      "^\u00a9\\s*NICE\\s+\\d{4}\\..*$",
+      "^conditions#notice-of-rights\\)\\.?.*$",
+      "^(page\\s+)?\\d{1,4}(\\s*(of|/)\\s*\\d{1,4})?\\s*$",
+      "^page\\s+\\d{1,4}\\s+of\\s*$",
+      "^of\\s+\\d{1,4}\\s*$"
+    ],
+    "drop_sections": [
+      [
+        "^your responsibility$",
+        "^(contents|overview)$",
+        0.0
+      ],
+      [
+        "^recommendations for research$",
+        "^(rationale and impact|context|appendix.*|finding more information.*|update information)$",
+        0.3
+      ],
+      [
+        "^finding more information and committee( details)?$",
+        null,
+        0.7
+      ],
+      [
+        "^update information$",
+        null,
+        0.7
+      ],
+      [
+        "^acknowledge?ments?$",
+        "^(abbreviations|glossary|executive summary|contents|introduction|\\d+\\.\\s+introduction)$",
+        0.0
+      ]
+    ],
+    "suspicious_top_words": [
+      "rights",
+      "reserved",
+      "cookies",
+      "cookie",
+      "accept",
+      "menu",
+      "subscribe",
+      "javascript",
+      "copyright",
+      "share",
+      "click",
+      "browser",
+      "page"
+    ],
+    "hyphen_prefixes": [
+      "self",
+      "post",
+      "non",
+      "anti",
+      "well",
+      "co",
+      "cross",
+      "long",
+      "short",
+      "high",
+      "low",
+      "pre",
+      "multi",
+      "semi",
+      "over",
+      "under",
+      "ex",
+      "follow",
+      "one",
+      "two",
+      "three"
+    ],
+    "letter_dropout_ratio": 0.25,
+    "min_words": 150,
+    "dup_shingle": 8,
+    "dup_containment": 0.8,
+    "overlap_report": 0.4
+  }
+}

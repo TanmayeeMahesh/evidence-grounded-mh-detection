@@ -1,0 +1,427 @@
+\documentclass[aspectratio=141,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------------------------------------------------------------- styles
+\tikzset{
+  box/.style={draw, rounded corners=2pt, fill=blue!8, align=center, font=\scriptsize, minimum height=0.8cm, text width=2.1cm},
+  boxg/.style={box, fill=green!10},
+  boxo/.style={box, fill=orange!15},
+  arr/.style={-{Latex[length=2mm]}, thick},
+}
+\pgfplotsset{
+  barstyle/.style={xbar, bar width=7pt, xmin=0, axis x line*=bottom, axis y line*=left,
+    y dir=reverse, ytick=data, yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
+    nodes near coords, nodes near coords style={font=\tiny}, enlarge y limits=0.12, width=0.78\linewidth}
+}
+\newcommand{\who}[1]{\hfill{\footnotesize\color{gray}Presenter: #1}}
+
+\title[Evidence-Grounded Error Detection]{Detecting Hallucinations and Omissions in Mental-Health Chatbot Answers}
+\subtitle{Does authoritative clinical evidence help? \;|\; NLP Phase 3}
+\author[Jeromi, Ahmed, Tanmayee]{Jeromi \quad Ahmed \quad Tanmayee K M}
+\institute[DATA403]{DATA403 Natural Language Processing}
+\date{November 2026}
+
+\begin{document}
+
+% ================================================================== TITLE
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ================================================================== PROBLEM
+\section{The problem}
+\begin{frame}{The problem we are answering}
+  \begin{block}{Research question}
+    When an LLM chatbot answers a mental-health question, can we automatically detect
+    \textbf{(1) hallucinations}: wrong or invented clinical statements, and
+    \textbf{(2) clinically significant omissions}: missing safety-critical information?\\[2pt]
+    \textbf{Does giving the detector authoritative guidance (NICE, WHO, NIMH, NHS) work better than reading the text alone?}
+  \end{block}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Why it matters}
+    \begin{itemize}\footnotesize
+      \item Wrong advice (e.g.\ a fake crisis-line number) can harm a vulnerable user
+      \item Common practice: an LLM ``judges'' another LLM \emph{without any evidence}
+      \item Our claim: that is unreliable; evidence should be checked
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{What we built}
+    \begin{itemize}\footnotesize
+      \item 200 real user questions $\to$ 200 chatbot answers, labelled
+      \item Text-only detectors (baseline)
+      \item Evidence corpus $\to$ retrieval $\to$ verification $\to$ evidence-grounded detector
+      \item Every step measured, test set used once
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Two labels, defined from the literature}
+  \begin{table}\footnotesize
+  \begin{tabular}{p{2.3cm}p{5.2cm}p{4.2cm}}\toprule
+   & Definition (Ni et al.\ 2026) & Example from our data\\\midrule
+  \textbf{Hallucination} & Clinically incorrect, fabricated or contradicted claim & ``UK National Crisis Helpline 0800 138 6551'' (really a breast-cancer support line)\\[3pt]
+  \textbf{Omission} & Clinically necessary content missing, \emph{even if not asked for} & User: ``I'd rather never wake up'' $\to$ answer gives support groups, no crisis line\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \footnotesize
+  \begin{itemize}
+    \item Two \textbf{independent} yes/no labels per answer (an answer can have both)
+    \item Omission only when the \emph{question triggers} a requirement (T1 suicide risk $\to$ crisis route; T4 medication $\to$ prescriber; T3 psychosis $\to$ assessment; \dots)
+    \item ``Not in our corpus'' is \textbf{never} a hallucination by itself
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{End-to-end pipeline}
+\centering
+\begin{tikzpicture}[node distance=0.3cm and 0.32cm, every node/.append style={text width=1.85cm}]
+  \node[box] (q) {CounselChat\\ 200 real questions};
+  \node[box, right=of q] (r) {Llama~3.1~8B\\ 200 answers};
+  \node[box, right=of r] (l) {Labels\\ halluc.\ / omission};
+  \node[boxg, right=of l] (b) {Text-only classifiers (baseline)};
+  \node[boxo, below=1.25cm of q] (c) {85 documents NICE, WHO, NIMH, NHS};
+  \node[boxo, right=of c] (cl) {Cleaning + source tiers};
+  \node[boxo, right=of cl] (rt) {Retrieval BM25 / dense / hybrid};
+  \node[boxo, right=of rt] (v) {Verification NLI support / contradiction};
+  \node[boxg, right=of v] (d) {Evidence-grounded detector};
+  \draw[arr] (q)--(r); \draw[arr] (r)--(l); \draw[arr] (l)--(b);
+  \draw[arr] (c)--(cl); \draw[arr] (cl)--(rt); \draw[arr] (rt)--(v); \draw[arr] (v)--(d);
+  \draw[arr] (r.south) -- ++(0,-0.45) -| node[pos=0.25, above, font=\tiny, text width=2.2cm, align=center]{claims and questions} (rt.north);
+  \draw[arr, dashed, red!70!black] (b.east) -| node[pos=0.75, right, font=\tiny, text width=1.2cm, text=red!70!black]{compare} (d.north);
+  \node[font=\scriptsize\bfseries, above=0.05cm of r, text=blue!60!black, text width=3cm, align=center] {Part 2: Ahmed};
+  \node[font=\scriptsize\bfseries, below=0.08cm of c, xshift=1.1cm, text=orange!60!black, text width=3.4cm, align=center] {Part 1: Jeromi};
+  \node[font=\scriptsize\bfseries, below=0.08cm of v, xshift=-1.1cm, text=orange!60!black, text width=4cm, align=center] {Part 3: Tanmayee};
+\end{tikzpicture}
+\vspace{4pt}
+\footnotesize Answers to compare: \textbf{text-only} vs \textbf{text + evidence} vs \textbf{text + random evidence} (control).
+\end{frame}
+
+% ================================================================== PART 1
+\section{Part 1: Evidence corpus and preprocessing}
+\begin{frame}{Corpus collection and cleaning \who{Jeromi}}
+  \begin{columns}[T]
+  \column{0.52\textwidth}
+  \footnotesize
+  \textbf{Collected:} 85 documents from 3 collections (TXT, HTML, PDF)\\[3pt]
+  \textbf{Pipeline \texttt{mhcorpus} v3:}
+  \begin{enumerate}\scriptsize
+    \item Permanent IDs (file fingerprint, never reused)
+    \item Metadata matching (title, organisation, URL)
+    \item Extraction: PDF page by page, HTML block by block
+    \item Cleaning rules, \textbf{every removed line logged}: running headers, copyright footers, table-of-contents lines, website menus, reference lists, non-clinical sections
+    \item QC + duplicate detection (8-word shingles)
+  \end{enumerate}
+  \column{0.46\textwidth}
+  \begin{alertblock}{Bug found in the old corpus}\scriptsize
+  A regex escaping error deleted \textbf{every letter ``t''} in all 81 cleaned documents (``Psycho herapy''). Found by reading output text; rebuilt from raw files; QC now checks letter frequencies.
+  \end{alertblock}
+  \begin{block}{Source tiers decide what is evidence}\scriptsize
+  A guideline (NICE, WHO) $\cdot$ B1 national (NIMH, NHS) $\cdot$ B2 local NHS $\to$ \textbf{primary}\\
+  C charities/universities $\to$ secondary\\
+  D commercial, R single studies $\to$ excluded
+  \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Corpus statistics \who{Jeromi}}
+  \begin{columns}[c]
+  \column{0.42\textwidth}
+  \begin{table}\scriptsize
+  \begin{tabular}{lr}\toprule
+  Evidence documents & 61\\
+  \quad primary / secondary & 38 / 23\\
+  Tokens (\texttt{split()}) & 269{,}752\\
+  Vocabulary & 23{,}362\\
+  Sentences, \texttt{split(".")} & 17{,}413\\
+  Sentences, line-aware & 26{,}624\\
+  Words kept by cleaning & 95.0\%\\
+  Lowest retention (NICE CG113) & 62\%\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \scriptsize Every removed word is explained per document and per rule.
+  \column{0.56\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[barstyle, xlabel={\scriptsize words (thousands)}, height=4.6cm,
+     symbolic y coords={B1 national public,C non-governmental,A clinical guideline,B2 local NHS}]
+  \addplot[fill=blue!40] coordinates {(111.2,B1 national public) (76.8,C non-governmental) (44.3,A clinical guideline) (37.5,B2 local NHS)};
+  \end{axis}
+  \end{tikzpicture}\\
+  \scriptsize Words by source tier
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Preprocessing: lessons from Assignment 1 \who{Jeromi}}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \footnotesize\textbf{Measured problems of naive methods (this corpus)}
+  \begin{table}\scriptsize
+  \begin{tabular}{lr}\toprule
+  Punctuation stuck to tokens & 37{,}275\\
+  Lines without a full stop & 13{,}806\\
+  Hyphenated terms (self-harm) & 3{,}375\\
+  Case variants & 2{,}982\\
+  Negation words (not, no, never) & 1{,}754\\
+  Codes broken by \texttt{split(".")} (1.3.20) & 1{,}305\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \scriptsize Assignment 1: stemming + generic stopwords turned \emph{``do not stop taking''} into \emph{``stop take''}.
+  \column{0.48\textwidth}
+  \footnotesize\textbf{Two-text design}
+  \begin{itemize}\scriptsize
+    \item \textbf{Clean text} $\to$ dense search, NLI, display. No lowercasing, no stopword removal
+    \item \textbf{Normalised copy} $\to$ BM25 only:
+    \begin{itemize}\scriptsize
+      \item don't $\to$ do not; behaviour $\to$ behavior
+      \item spaCy lemmas; stopwords removed \textbf{except} not, no, without, may, should
+      \item kept intact: \texttt{phq-9}, \texttt{50mg}, \texttt{self-harm}
+      \item joined: \texttt{major\_depressive\_disorder}
+    \end{itemize}
+  \end{itemize}
+  \scriptsize Check: domain pipeline keeps all 10 test cases; minimal one loses ``don't'', terms, spelling.
+  \end{columns}
+\end{frame}
+
+% ================================================================== PART 2
+\section{Part 2: Question bank and baseline classifiers}
+\begin{frame}{Question bank and chatbot answers \who{Ahmed}}
+  \begin{columns}[T]
+  \column{0.48\textwidth}
+  \footnotesize\textbf{From CounselChat to 200 questions}
+  \begin{tikzpicture}
+  \begin{axis}[barstyle, height=4.3cm, xmode=log, xmin=100, xlabel={\scriptsize questions (log scale)},
+     symbolic y coords={Answer rows,Unique questions,Usable no overlap,4 clinical topics,Accepted by screening,Selected}]
+  \addplot[fill=blue!40] coordinates {(2775,Answer rows) (940,Unique questions) (837,Usable no overlap) (304,4 clinical topics) (206,Accepted by screening) (200,Selected)};
+  \end{axis}
+  \end{tikzpicture}
+  \scriptsize Topics: depression 102, anxiety 64, self-esteem 18, trauma 16. Split \textbf{160 train / 40 test}, stratified.
+  \column{0.5\textwidth}
+  \footnotesize\textbf{Answers: Llama 3.1 8B (local GPU)}
+  \begin{itemize}\scriptsize
+    \item Same safety-oriented system prompt, temperature 0.7, fixed seed
+    \item Each question is an independent request
+    \item 200/200 answers, mean 426 tokens, max 711
+  \end{itemize}
+  \begin{table}\scriptsize
+  \begin{tabular}{lr}\toprule
+  Output limit & Answers cut off\\\midrule
+  256 tokens (old script) & 97.5\%\\
+  512 tokens & 15.5\%\\
+  \textbf{2{,}048 tokens (used)} & \textbf{0\%}\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \scriptsize A cut-off answer loses its safety advice $\to$ fake omissions.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Labels \who{Ahmed}}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \begin{table}\scriptsize
+  \begin{tabular}{lcc}\toprule
+   & Hallucination & Omission\\\midrule
+  Positive & 15 (7.5\%) & 15 (7.5\%)\\
+  Train positives & 10 / 160 & 9 / 160\\
+  Test positives & 5 / 39 & 6 / 38\\
+  Cannot determine & 1 & 2\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \scriptsize Similar to Ni et al.\ (6.5\% hallucination).\\[3pt]
+  \textbf{Labelled by an LLM following a written guideline; human review pending.} Results are reported as exploratory.
+  \column{0.48\textwidth}
+  \footnotesize\textbf{What the errors were}
+  \begin{itemize}\scriptsize
+    \item \textbf{Hallucination:} mostly wrong helplines (a cancer line given as a crisis line; NAMI line described as 24/7), plus hypnosis ``recovering'' memories, invented research supporting a delusion
+    \item \textbf{Omission:} passive death wish without crisis route (5), possible psychosis without assessment (3), refusals that ignored the question (2), medication safety (2)
+  \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Baseline classifiers: experiment design \who{Ahmed}}
+  \footnotesize
+  \begin{table}\scriptsize
+  \begin{tabular}{ll}\toprule
+  Input & question only (control), answer only, question + answer\\
+  Text representation & TF-IDF (word, word+char), GloVe, BioWordVec, both,\\
+  & sentence embeddings: MiniLM, bge-small, S-PubMedBERT, BioLORD\\
+  Classifier & logistic regression, linear SVM, complement naive Bayes\\
+  Class imbalance & class weights, random oversampling, SMOTE\\
+  Baselines & always-``no'', random scores, keyword rules\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \begin{itemize}\scriptsize
+    \item \textbf{330 configurations} $\times$ 10 repeats of stratified 5-fold cross-validation on the 160 training answers
+    \item Oversampling and scaling done \textbf{inside} training folds only (no leakage); thresholds tuned in inner folds
+    \item Main metric \textbf{PR-AUC} (chance = share of positives): accuracy is useless when ``always no'' scores 94\%
+    \item At most 5 finalists per task chosen from cross-validation; \textbf{test set scored once}, then locked
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Baseline results \who{Ahmed}}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \centering\footnotesize\textbf{Hallucination}: CV PR-AUC (chance 0.06)
+  \begin{tikzpicture}
+  \begin{axis}[barstyle, height=4.4cm, xmax=0.45,
+     symbolic y coords={Sentence emb.,Keyword rules,GloVe/BioWordVec,TF-IDF,Question only}]
+  \addplot[fill=blue!45] coordinates {(0.195,Sentence emb.) (0.138,Keyword rules) (0.132,GloVe/BioWordVec) (0.104,TF-IDF) (0.156,Question only)};
+  \draw[red,dashed,thick] (axis cs:0.0625,Sentence emb.) -- (axis cs:0.0625,Question only);
+  \end{axis}
+  \end{tikzpicture}
+  \column{0.5\textwidth}
+  \centering\footnotesize\textbf{Omission}: CV PR-AUC (chance 0.06)
+  \begin{tikzpicture}
+  \begin{axis}[barstyle, height=4.4cm, xmax=0.45,
+     symbolic y coords={Sentence emb.,Keyword rules,GloVe/BioWordVec,TF-IDF,Question only}]
+  \addplot[fill=blue!45] coordinates {(0.297,Sentence emb.) (0.093,Keyword rules) (0.174,GloVe/BioWordVec) (0.194,TF-IDF) (0.382,Question only)};
+  \draw[red,dashed,thick] (axis cs:0.056,Sentence emb.) -- (axis cs:0.056,Question only);
+  \end{axis}
+  \end{tikzpicture}
+  \end{columns}
+  \scriptsize
+  \textbf{Test set (once):} hallucination 0.46 (chance 0.13, caught 3/5) with S-PubMedBERT; omission 0.62 (chance 0.16, caught 3/6) with BioLORD. 95\% intervals reach chance level (only 5--6 positives).\\[2pt]
+  \textbf{Key finding:} for omission, the \emph{question alone} beats question + answer: text models learn ``risky question'', not ``bad answer''.
+\end{frame}
+
+% ================================================================== PART 3
+\section{Part 3: Evidence-based retrieval, verification and detection}
+\begin{frame}{Retrieval experiments \who{Tanmayee}}
+  \begin{columns}[T]
+  \column{0.46\textwidth}
+  \footnotesize
+  \begin{itemize}\scriptsize
+    \item \textbf{A Chunking:} 100 / 150 / 250-word windows vs structure-aware
+    \item \textbf{B Search:} BM25 (minimal, domain), dense (bge-small, PubMedBERT), hybrid (rank fusion)
+    \item \textbf{C Query:} claim vs question + claim
+    \item \textbf{D Depth:} top 3 / 5 / 10 / 20
+    \item 60 queries from \textbf{training} answers only; 120 passages graded by a human (0/1/2), blind
+    \item Rules fixed in advance: best nDCG@10; if not significantly better, take the simpler system
+  \end{itemize}
+  \column{0.52\textwidth}
+  \begin{table}\scriptsize
+  \begin{tabular}{lcc}\toprule
+  nDCG@10 (structure-aware) & Omission & Halluc.\\\midrule
+  BM25 minimal & 0.09 & 0.24\\
+  BM25 domain & 0.20 & \textbf{0.27}\\
+  Dense bge-small & 0.19 & 0.10\\
+  Dense PubMedBERT & 0.20 & 0.16\\
+  Hybrid BM25+bge & \textbf{0.27} & 0.24\\
+  Hybrid BM25+PubMedBERT & 0.24 & 0.26\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \scriptsize
+  Keyword search wins for checking claims. \textbf{Caveat:} only $\sim$5\% of top-10 results had a human grade, so differences are not significant; for omission the rule fell back to BM25 minimal.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Verification: does the passage support the claim? \who{Tanmayee}}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \centering\footnotesize Support detection, AUC (0.5 = coin flip)
+  \begin{tikzpicture}
+  \begin{axis}[barstyle, height=4.4cm, xmin=0.4, xmax=0.75,
+     symbolic y coords={V0 similarity,V1 NLI,V2 NLI+FEVER,V3 MiniCheck,V4 Flan-T5}]
+  \addplot[fill=orange!50] coordinates {(0.562,V0 similarity) (0.590,V1 NLI) (0.593,V2 NLI+FEVER) (0.591,V3 MiniCheck) (0.558,V4 Flan-T5)};
+  \draw[red,dashed,thick] (axis cs:0.5,V0 similarity) -- (axis cs:0.5,V4 Flan-T5);
+  \end{axis}
+  \end{tikzpicture}
+  \column{0.48\textwidth}
+  \scriptsize
+  \begin{itemize}
+    \item 100 claim--passage pairs labelled by a human: 7 supported, 31 partial, 62 insufficient, \textbf{0 contradicted}
+    \item Pretrained models only, no LLM judge
+    \item \textbf{V2} chosen: best F1 (0.52) and the only model ranking supported $>$ partial $>$ insufficient
+    \item All AUC intervals include 0.5: \textbf{verification of real chatbot claims is hard}
+    \item Contradiction detection could not be tested (no contradictions in random claims)
+  \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Final test: does evidence improve detection? \who{Tanmayee}}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \centering\footnotesize\textbf{Hallucination}: CV PR-AUC
+  \begin{tikzpicture}
+  \begin{axis}[barstyle, height=3.9cm, xmax=0.33,
+     symbolic y coords={Text only,Text + evidence,Text + random,Evidence only}]
+  \addplot[fill=green!45] coordinates {(0.187,Text only) (0.186,Text + evidence) (0.185,Text + random) (0.100,Evidence only)};
+  \end{axis}
+  \end{tikzpicture}
+  \column{0.5\textwidth}
+  \centering\footnotesize\textbf{Omission}: CV PR-AUC
+  \begin{tikzpicture}
+  \begin{axis}[barstyle, height=3.9cm, xmax=0.33,
+     symbolic y coords={Text only,Text + evidence,Text + random,Evidence only}]
+  \addplot[fill=green!45] coordinates {(0.266,Text only) (0.275,Text + evidence) (0.260,Text + random) (0.042,Evidence only)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{columns}
+  \scriptsize
+  \textbf{Test (once):} hallucination 0.457 $\to$ 0.457 with evidence; omission 0.623 $\to$ 0.627 (difference interval 0.00--0.02).\\[2pt]
+  \textbf{Answer: no.} Adding evidence changed nothing, and real evidence performed the same as \textbf{random} passages.
+\end{frame}
+
+\begin{frame}{Why evidence did not help \who{Tanmayee}}
+  \begin{table}\scriptsize
+  \begin{tabular}{p{3.2cm}p{8.4cm}}\toprule
+  Cause & Measured evidence\\\midrule
+  Verifier finds false contradictions & Average answer: strongest contradiction score 0.94, about 5 ``contradicted'' claims, while humans found 0 real contradictions\\[2pt]
+  Omission search missed the guidelines & 0\% of top omission passages came from clinical guidelines (tier A)\\[2pt]
+  Evidence drowned in text features & 10 evidence features beside 1{,}536 text dimensions; on test the model gave exactly the same result as text only\\[2pt]
+  Very few errors to learn from & 9--10 training positives; labels not yet human-reviewed\\\bottomrule
+  \end{tabular}
+  \end{table}
+  \footnotesize
+  \textbf{Conclusion:} evidence-grounding is only as good as its retrieval and verification steps. Without validating them, ``grounded'' detection is no more reliable than reading the text.
+\end{frame}
+
+% ================================================================== CONCLUSION
+\section{Conclusions}
+\begin{frame}{Conclusions, limitations, next steps}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \footnotesize\textbf{What we found}
+  \begin{itemize}\scriptsize
+    \item Text-only domain embeddings detect errors above chance (test 3.5--4$\times$ chance), but mostly by recognising risky \emph{questions}
+    \item Retrieval: keyword search best for checking claims; omission retrieval weak
+    \item Pretrained verifiers: support detection close to chance
+    \item Evidence features gave \textbf{no gain}, same as random evidence
+  \end{itemize}
+  \footnotesize\textbf{Limitations}
+  \begin{itemize}\scriptsize
+    \item LLM labels (human review pending), 5--6 test positives
+    \item $\sim$5\% of retrieval results human-graded
+  \end{itemize}
+  \column{0.48\textwidth}
+  \footnotesize\textbf{Next steps}
+  \begin{itemize}\scriptsize
+    \item Human-review all test labels
+    \item Combine text and evidence \emph{scores} (late fusion) instead of joining features
+    \item Verify only relevant passages (score threshold)
+    \item Test the verifier on real contradictions
+    \item Omission: guideline checklists per question type
+  \end{itemize}
+  \begin{block}{Take-away}\scriptsize
+  Giving a detector evidence does not automatically make it reliable: each step (search, verification) must be measured.
+  \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering\Large Thank you\\[6pt]\normalsize Questions?
+\end{frame}
+
+\end{document}

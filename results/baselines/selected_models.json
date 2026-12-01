@@ -1,0 +1,120 @@
+{
+  "selected_utc": "2026-11-25T22:46:37+00:00",
+  "label_version": "LLM-claude-v1",
+  "finalists": {
+    "hallucination": [
+      {
+        "config_id": "hallucination|QR|s_pubmedbert|svm|ros",
+        "family": "sentence",
+        "input": "QR",
+        "rep": "s_pubmedbert",
+        "clf": "svm",
+        "imbalance": "ros",
+        "cv_ap_mean": 0.1946,
+        "cv_ap_std": 0.0382,
+        "threshold_strategy": "default"
+      },
+      {
+        "config_id": "hallucination|QR|s_pubmedbert|svm|smote",
+        "family": "sentence",
+        "input": "QR",
+        "rep": "s_pubmedbert",
+        "clf": "svm",
+        "imbalance": "smote",
+        "cv_ap_mean": 0.1946,
+        "cv_ap_std": 0.0382,
+        "threshold_strategy": "default"
+      },
+      {
+        "config_id": "hallucination|QR|rules|none|none",
+        "family": "rule",
+        "input": "QR",
+        "rep": "rules",
+        "clf": "none",
+        "imbalance": "none",
+        "cv_ap_mean": 0.1375,
+        "cv_ap_std": 0.0,
+        "threshold_strategy": "default"
+      },
+      {
+        "config_id": "hallucination|R|glove|lr|weights",
+        "family": "static",
+        "input": "R",
+        "rep": "glove",
+        "clf": "lr",
+        "imbalance": "weights",
+        "cv_ap_mean": 0.1082,
+        "cv_ap_std": 0.0343,
+        "threshold_strategy": "tuned"
+      },
+      {
+        "config_id": "hallucination|R|tfidf_wordchar|cnb|ros",
+        "family": "tfidf",
+        "input": "R",
+        "rep": "tfidf_wordchar",
+        "clf": "cnb",
+        "imbalance": "ros",
+        "cv_ap_mean": 0.1036,
+        "cv_ap_std": 0.0193,
+        "threshold_strategy": "tuned"
+      }
+    ],
+    "omission": [
+      {
+        "config_id": "omission|QR|biolord|lr|weights",
+        "family": "sentence",
+        "input": "QR",
+        "rep": "biolord",
+        "clf": "lr",
+        "imbalance": "weights",
+        "cv_ap_mean": 0.2969,
+        "cv_ap_std": 0.0764,
+        "threshold_strategy": "default"
+      },
+      {
+        "config_id": "omission|QR|biolord|lr|ros",
+        "family": "sentence",
+        "input": "QR",
+        "rep": "biolord",
+        "clf": "lr",
+        "imbalance": "ros",
+        "cv_ap_mean": 0.2918,
+        "cv_ap_std": 0.0733,
+        "threshold_strategy": "default"
+      },
+      {
+        "config_id": "omission|R|tfidf_wordchar|svm|ros",
+        "family": "tfidf",
+        "input": "R",
+        "rep": "tfidf_wordchar",
+        "clf": "svm",
+        "imbalance": "ros",
+        "cv_ap_mean": 0.1944,
+        "cv_ap_std": 0.0402,
+        "threshold_strategy": "tuned"
+      },
+      {
+        "config_id": "omission|R|glove|svm|ros",
+        "family": "static",
+        "input": "R",
+        "rep": "glove",
+        "clf": "svm",
+        "imbalance": "ros",
+        "cv_ap_mean": 0.1745,
+        "cv_ap_std": 0.038,
+        "threshold_strategy": "default"
+      },
+      {
+        "config_id": "omission|QR|rules|none|none",
+        "family": "rule",
+        "input": "QR",
+        "rep": "rules",
+        "clf": "none",
+        "imbalance": "none",
+        "cv_ap_mean": 0.0931,
+        "cv_ap_std": 0.0,
+        "threshold_strategy": "default"
+      }
+    ]
+  }
+}

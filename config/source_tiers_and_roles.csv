@@ -1,0 +1,86 @@
+canonical_doc_id,collection,title,source_domain,tier_rule,source_tier,decision,evidence_role,duplicate_of,qc_flags
+MH-00001,ahmed,Depression - NIMH,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00002,ahmed,Self-harm,cemind.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00003,ahmed,Self harm - Mentally Healthy SchoolsUnderstanding Self-Harm Guide - thehopeline.comSelf-Harm Downloadable GuideSelf-Harm and Cutting Fact Sheet - annescollege.fsu.eduWhat is Self-harm? - The Universit,mentallyhealthyschools.org.uk,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00004,ahmed,Understanding Self-Harm Guide - thehopeline.com,thehopeline.com,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00005,ahmed,Self-Harm Downloadable Guide,cheshireandmerseyside.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00006,ahmed,What is Self-harm? - The University of Toledo,utoledo.edu,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00007,ahmed,SELF-HARM - NHS Borders,nhsborders.scot.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,residual_dot_leaders
+MH-00008,ahmed,Suicide Prevention Handout 080714 v1 - LIMBIC-CENC,limbic-cenc.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00009,ahmed,COPING WITH SUICIDAL THOUGHTS - Getselfhelp.co.uk,getselfhelp.co.uk,D_commercial_private,D_commercial_private,,excluded,,
+MH-00010,ahmed,Action Steps to Help Someone Having Thoughts of Suicide,nimh.nih.gov,B1_national_public_info,B1_national_public_info,exclude,excluded,,
+MH-00011,ahmed,SUICIDE PREVENTION TOOLKIT 2024_FINAL - giveanhour.org,giveanhour.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00012,ahmed,Suicide Prevention: A Resource for Parents and Caregivers,fcaap.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00013,ahmed,"Psychological Trauma: Theory, Research, Practice, and Policy",midus.wisc.edu,C_nongov_professional_academic,R_research_article,,excluded,,
+MH-00014,ahmed,"Psychological Trauma: Theory, Research, Practice, and Policy",ptsd.va.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00015,ahmed,"Psychological Trauma: Theory, Research, Practice, and Policy",ptsd.va.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00016,ahmed,"Psychological Trauma: Theory, Research, Practice, and Policy",columbia.edu,C_nongov_professional_academic,R_research_article,,excluded,,
+MH-00017,ahmed,Understanding & managing depression A workbook & guide,firstpsychology.co.uk,D_commercial_private,D_commercial_private,,excluded,,
+MH-00018,ahmed,Depression Therapy Resource Guide,foundationsfamilycounseling.com,D_commercial_private,D_commercial_private,,excluded,,
+MH-00019,ahmed,POCKET GUIDE DEPRESSION - healingworksfoundation.org,healingworksfoundation.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00020,ahmed,Depression - your guide - asmile.org.au,asmile.org.au,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00021,ahmed,Practical Strategies for Managing Anxiety - jssa.org,jssa.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00022,ahmed,Anxiety Resource Guide,foundationsfamilycounseling.com,D_commercial_private,D_commercial_private,,excluded,,
+MH-00023,ahmed,Anxiety self-help guide,best.barnsleyccg.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00024,ahmed,Anxiety Moodjuice Self-help Guide - Oxford Health NHS ...,oxfordhealth.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00025,ahmed,Understanding and Managing Anxiety Workbook,webstore.cwp.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00026,ahmed,Understanding and Coping with Anxiety - Oxford Health NHS ...,oxfordhealth.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00027,ahmed,How do I deal with panic mental health self-help guide PDF ...,best.barnsleyccg.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00028,ahmed,What is a panic attack - moodcafe.co.uk,moodcafe.co.uk,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,residual_dot_leaders
+MH-00029,ahmed,Depression information booklet - New York State Office of ...DepressionDepression: What You Need to Know - werc.wustl.eduDepression Basics - Indiana University School of MedicineDepression Fact Sheet,omh.ny.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00030,ahmed,Post-Traumatic Stress Disorder - NIMH,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_duplicate,MH-00054,
+MH-00031,ahmed,Trauma and Posttraumtic Stress - University of Washington,uwhatc.uw.edu,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00032,ahmed,Understanding PTSD,ptsd.va.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00033,ahmed,Posttraumatic Stress Disorder - cmhrc.org,cmhrc.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00034,ahmed,Suicide Prevention How-to Guide | AMA,ama-assn.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00035,ahmed,Suicide Prevention & Awareness Guide,bgca.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00036,ahmed,Suicide Prevention Resource Guide,ncchc.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00037,ahmed,Guidebook for understanding and preventing suicide,nyp.aetna.com,D_commercial_private,D_commercial_private,,excluded,,
+MH-00038,ahmed,Post-traumatic stress disorder: the role of the amygdala and ...,ptsd.va.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00039,ahmed,2025-12-04 Suicide Prevention Guide-Digital-Eng-Actual,aces-la.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00040,ahmed,Depression: What You Need to Know - werc.wustl.edu,werc.wustl.edu,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00041,ahmed,Depression Basics - Indiana University School of Medicine,medicine.iu.edu,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00042,ahmed,Panic,berkshirehealthcare.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00043,ahmed,PANIC ATTACKS - samh.org.uk,samh.org.uk,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00044,ahmed,What is a panic attack - NHS Borders,nhsborders.scot.nhs.uk,B2_local_nhs_leaflet,B2_local_nhs_leaflet,,primary,,
+MH-00045,ahmed,Panic Disorder Panic Disorder. Panic Disorder.,adaa.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00046,ahmed,Anxiety and panic attacks,cemind.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00047,assignment1,Depression in adults: treatment and management,nice.org.uk,A_guideline,A_guideline,,primary,,
+MH-00048,assignment1,Generalised anxiety disorder and panic disorder in adults: management,nice.org.uk,A_guideline,A_guideline,,primary,,
+MH-00049,assignment1,"Self-harm: assessment, management and preventing recurrence",nice.org.uk,A_guideline,A_guideline,,primary,,
+MH-00050,assignment1,"mhGAP guideline for mental, neurological and substance use disorders (3rd ed.)",who.int,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00051,assignment1,Depressive disorder (depression) fact sheet,who.int,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00052,assignment1,Depression,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_duplicate,MH-00001,
+MH-00053,assignment1,Generalized Anxiety Disorder: What You Need to Know,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00054,assignment1,Post-Traumatic Stress Disorder,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00055,assignment1,Frequently Asked Questions About Suicide,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00056,assignment1,I'm So Stressed Out! Fact Sheet,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00057,assignment1,Tele-MANAS: National Tele Mental Health Programme,telemanas.mohfw.gov.in,C_nongov_professional_academic,C_nongov_professional_academic,exclude,excluded_qc,,LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00058,jeromi,Anxiety Disorders,who.int,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00059,jeromi,Anxiety Disorders,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,html_block_fallback;LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00060,jeromi,Generalized Anxiety Disorder,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,html_block_fallback;LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00061,jeromi,Generalised Anxiety Disorder,nhs.uk,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00062,jeromi,Generalised Anxiety Disorder and Panic Disorder,nice.org.uk,A_guideline,A_guideline,exclude,excluded_qc,,LETTER_DROPOUT:o;too_short
+MH-00063,jeromi,Anxiety,medlineplus.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00064,jeromi,Panic Disorder,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,html_block_fallback;LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00065,jeromi,Panic Disorder,nhs.uk,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00066,jeromi,Social Anxiety Disorder,nice.org.uk,A_guideline,A_guideline,,primary,,too_short
+MH-00067,jeromi,Social Anxiety Disorder,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,html_block_fallback;LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00068,jeromi,Social Anxiety Disorder,nhs.uk,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00069,jeromi,Anxiety Disorders in Children,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,html_block_fallback;LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00070,jeromi,Mental Health Gap Action Programme,who.int,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00071,jeromi,Mental Health Resources,samhsa.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00072,jeromi,Anxiety Disorders,psychiatry.org,C_nongov_professional_academic,C_nongov_professional_academic,,secondary,,
+MH-00073,jeromi,Depressive Disorder,who.int,B1_national_public_info,B1_national_public_info,,excluded_duplicate,MH-00051,
+MH-00074,jeromi,Mental Disorders,who.int,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00075,jeromi,Depression,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,html_block_fallback;LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00076,jeromi,Depression in Women,nimh.nih.gov,B1_national_public_info,B1_national_public_info,,excluded_qc,,html_block_fallback;LETTER_DROPOUT:etaoin;too_short;low_alpha_ratio
+MH-00077,jeromi,Depression Symptoms,nhs.uk,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00078,jeromi,Depression Treatment,nhs.uk,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00079,jeromi,Depression in Adults: Treatment and Management,nice.org.uk,A_guideline,A_guideline,exclude,excluded,,too_short
+MH-00080,jeromi,Depression,medlineplus.gov,B1_national_public_info,B1_national_public_info,,primary,,
+MH-00081,jeromi,Major Depressive Disorder Clinical Practice Guideline,healthquality.va.gov,A_guideline,A_guideline,,primary,,html_block_fallback
+MH-00082,jeromi,Depression in Children and Young People,nice.org.uk,A_guideline,A_guideline,,primary,,too_short
+MH-00083,jeromi,Clinical Practice Guideline for Depression in India,pmc.ncbi.nlm.nih.gov,B1_national_public_info,B1_national_public_info,exclude,excluded,,html_block_fallback;too_short
+MH-00084,jeromi,Thinking Healthy: Manual for Psychosocial Management of Perinatal Depression,who.int,B1_national_public_info,B1_national_public_info,exclude,excluded,,too_short
+MH-00085,jeromi,Depression and Suicide Risk Screening,uspreventiveservicestaskforce.org,A_guideline,A_guideline,,primary,,html_block_fallback;too_short

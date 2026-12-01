@@ -1,0 +1,18 @@
+# never commit corpus text, caches or secrets
+raw/
+**/cache/
+**/cached_features/
+*.pkl
+*.npy
+*.npz
+*.parquet
+*.gz
+nli_ckpt.csv
+evidence_corpus.csv
+corpus_all_documents.csv
+evidence_for_detector.csv
+relevance_pool_full.csv
+.env
+*.key
+__pycache__/
+.ipynb_checkpoints/

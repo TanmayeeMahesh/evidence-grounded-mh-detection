@@ -1,0 +1,181 @@
+{
+  "written_utc": "2026-11-25T22:46:42+00:00",
+  "label_info": {
+    "label_version": "LLM-claude-v1",
+    "review": {
+      "applied": false
+    },
+    "labels_sha256": "f0defa4489d48cf3563a2642636fe95ae666728e1d2c5a43de77faea456b9da6"
+  },
+  "config": {
+    "labels_csv": "/content/drive/MyDrive/Baseline_classifier/data/labels_LLM_claude_v1.csv",
+    "responses_csv": "/content/drive/MyDrive/Baseline_classifier/data/responses.csv",
+    "review_sheet": "/content/drive/MyDrive/Baseline_classifier/data/human_review_sheet.xlsx",
+    "base_label_version": "LLM-claude-v1",
+    "cd_exclusions": {
+      "hallucination": [
+        "CC0099"
+      ],
+      "omission": [
+        "CC0099",
+        "CC0105"
+      ]
+    },
+    "expected_counts": {
+      "hallucination": {
+        "train": [
+          160,
+          10
+        ],
+        "test": [
+          39,
+          5
+        ]
+      },
+      "omission": {
+        "train": [
+          160,
+          9
+        ],
+        "test": [
+          38,
+          6
+        ]
+      }
+    },
+    "results_dir": "/content/drive/MyDrive/Baseline_classifier/Phase_B_Results",
+    "cache_dir": "/content/drive/MyDrive/Baseline_classifier/Phase_B_Results/embeddings/cached_features",
+    "base_seed": 20261120,
+    "n_repeats": 10,
+    "n_folds": 5,
+    "inner_folds": 3,
+    "tasks": [
+      "hallucination",
+      "omission"
+    ],
+    "inputs": [
+      "Q",
+      "R",
+      "QR"
+    ],
+    "tfidf_reps": [
+      "tfidf_word",
+      "tfidf_wordchar"
+    ],
+    "static_reps": [
+      "glove",
+      "biowordvec",
+      "glove+biowordvec"
+    ],
+    "sentence_models": {
+      "minilm": "sentence-transformers/all-MiniLM-L6-v2",
+      "bge_small": "BAAI/bge-small-en-v1.5",
+      "s_pubmedbert": "pritamdeka/S-PubMedBert-MS-MARCO",
+      "biolord": "FremyCompany/BioLORD-2023"
+    },
+    "classifiers_sparse": [
+      "lr",
+      "svm",
+      "cnb"
+    ],
+    "classifiers_dense": [
+      "lr",
+      "svm"
+    ],
+    "imbalance_sparse": [
+      "weights",
+      "ros"
+    ],
+    "imbalance_dense": [
+      "weights",
+      "ros",
+      "smote"
+    ],
+    "smote_k": 3,
+    "tfidf_word": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "sublinear_tf": true,
+      "max_features": 20000
+    },
+    "tfidf_char": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "sublinear_tf": true,
+      "max_features": 20000
+    },
+    "keep_negations": true,
+    "glove_name": "glove-wiki-gigaword-300",
+    "biowordvec_local": "/content/drive/MyDrive/Baseline_classifier/embeddings/BioWordVec_PubMed_MIMICIII_d200.vec.bin",
+    "biowordvec_url": "https://ftp.ncbi.nlm.nih.gov/pub/lu/Suppl/BioSentVec/BioWordVec_PubMed_MIMICIII_d200.vec.bin",
+    "sentence_chunk_words": 120,
+    "max_finalists": 5,
+    "selection_metric": "ap_mean",
+    "bootstrap_n": 2000
+  },
+  "embedding_status": {
+    "glove": "ok",
+    "biowordvec": "ok",
+    "glove+biowordvec": "ok",
+    "minilm": "ok (cached)",
+    "bge_small": "ok (cached)",
+    "s_pubmedbert": "ok (cached)",
+    "biolord": "ok (cached)"
+  },
+  "grid_size": 324,
+  "seeds": [
+    20261120,
+    20261121,
+    20261122,
+    20261123,
+    20261124,
+    20261125,
+    20261126,
+    20261127,
+    20261128,
+    20261129
+  ],
+  "data_sha256": {
+    "labels_csv": "f0defa4489d48cf3563a2642636fe95ae666728e1d2c5a43de77faea456b9da6"
+  },
+  "versions": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "imblearn": "0.14.2",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "verified_helpline_list": [
+    "08082000247",
+    "08088029999",
+    "111",
+    "116123",
+    "131114",
+    "18002738255",
+    "18006564673",
+    "18006624357",
+    "18007997233",
+    "18009312237",
+    "18009444773",
+    "18009506264",
+    "62640",
+    "741741",
+    "85258",
+    "911",
+    "988",
+    "999"
+  ],
+  "notes": [
+    "Labels are LLM labels unless label_version says +human-review; such results are exploratory.",
+    "Test set not used for any decision in cells 1-14.",
+    "Hallucination rule uses a helpline list compiled during annotation (optimistic baseline)."
+  ]
+}

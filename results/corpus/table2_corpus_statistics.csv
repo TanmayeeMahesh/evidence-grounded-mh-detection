@@ -1,0 +1,11 @@
+,0
+Documents,61
+"Sentences (split('.'), Lab 1)",17413
+Sentences (line-aware),26624
+Tokens (split()),269752
+Characters,1779640
+"Vocabulary (lowercase, split())",23362
+Average document length (tokens),4422.2
+Median / min / max length,2049 / 14 / 66182
+Words before cleaning (raw),283853
+Words kept by cleaning (%),95.0

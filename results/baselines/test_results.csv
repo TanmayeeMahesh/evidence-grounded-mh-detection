@@ -1,0 +1,11 @@
+task,config_id,family,input,rep,clf,imbalance,cv_ap_mean,cv_ap_std,threshold_strategy,test_n,test_positives,test_chance_ap,test_ap,test_ap_ci95,test_f1,test_f1_ci95,test_precision,test_recall,tp,fp,fn,tn
+hallucination,hallucination|QR|s_pubmedbert|svm|ros,sentence,QR,s_pubmedbert,svm,ros,0.1946,0.0382,default,39,5,0.1282,0.4574,"(0.108, 1.0)",0.4286,"(0.0, 0.727)",0.3333,0.6,3,6,2,28
+hallucination,hallucination|QR|s_pubmedbert|svm|smote,sentence,QR,s_pubmedbert,svm,smote,0.1946,0.0382,default,39,5,0.1282,0.4574,"(0.108, 1.0)",0.4286,"(0.0, 0.727)",0.3333,0.6,3,6,2,28
+hallucination,hallucination|QR|rules|none|none,rule,QR,rules,none,none,0.1375,0.0,default,39,5,0.1282,0.1311,"(0.051, 0.307)",0.1667,"(0.0, 0.462)",0.1429,0.2,1,6,4,28
+hallucination,hallucination|R|glove|lr|weights,static,R,glove,lr,weights,0.1082,0.0343,tuned,39,5,0.1282,0.1659,"(0.054, 0.458)",0.1538,"(0.0, 0.421)",0.125,0.2,1,7,4,27
+hallucination,hallucination|R|tfidf_wordchar|cnb|ros,tfidf,R,tfidf_wordchar,cnb,ros,0.1036,0.0193,tuned,39,5,0.1282,0.317,"(0.053, 0.722)",0.1538,"(0.0, 0.444)",0.125,0.2,1,7,4,27
+omission,omission|QR|biolord|lr|weights,sentence,QR,biolord,lr,weights,0.2969,0.0764,default,38,6,0.1579,0.6229,"(0.148, 1.0)",0.6667,"(0.0, 1.0)",1.0,0.5,3,0,3,32
+omission,omission|QR|biolord|lr|ros,sentence,QR,biolord,lr,ros,0.2918,0.0733,default,38,6,0.1579,0.6229,"(0.148, 1.0)",0.6667,"(0.0, 1.0)",1.0,0.5,3,0,3,32
+omission,omission|R|tfidf_wordchar|svm|ros,tfidf,R,tfidf_wordchar,svm,ros,0.1944,0.0402,tuned,38,6,0.1579,0.3811,"(0.135, 0.791)",0.3636,"(0.0, 0.667)",0.4,0.3333,2,3,4,29
+omission,omission|R|glove|svm|ros,static,R,glove,svm,ros,0.1745,0.038,default,38,6,0.1579,0.3899,"(0.143, 0.822)",0.4,"(0.0, 0.75)",0.5,0.3333,2,2,4,30
+omission,omission|QR|rules|none|none,rule,QR,rules,none,none,0.0931,0.0,default,38,6,0.1579,0.2149,"(0.053, 0.549)",0.25,"(0.0, 0.667)",0.5,0.1667,1,1,5,31

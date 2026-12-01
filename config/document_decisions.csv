@@ -1,0 +1,9 @@
+canonical_doc_id,decision,tier_override,reason,reviewer,date
+MH-00010,exclude,,"Earlier screening: substantially corrupted text. Re-check with v3 QC before confirming.",team,2026-11-23
+MH-00057,exclude,,"Tele-MANAS PDF: text extraction failed (no OCR).",team,2026-11-23
+MH-00083,exclude,,"reCAPTCHA/browser-check page, not the intended article.",team,2026-11-23
+MH-00084,exclude,,"WHO landing-page description, not the intended manual.",team,2026-11-23
+MH-00013,,R_research_article,"Journal article (Psychological Trauma: Theory, Research, Practice, and Policy); primary research, not guidance.",team,2026-11-23
+MH-00016,,R_research_article,"Journal article (Psychological Trauma: Theory, Research, Practice, and Policy); primary research, not guidance.",team,2026-11-23
+MH-00062,exclude,,"HTML copy of NICE CG113; PDF version MH-00048 kept (page numbers, recommendation IDs).",team,2026-11-25
+MH-00079,exclude,,"HTML copy of NICE NG222; PDF version MH-00047 kept (page numbers, recommendation IDs).",team,2026-11-25

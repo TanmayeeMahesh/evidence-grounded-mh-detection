@@ -1,0 +1,30 @@
+{
+  "pipeline_version": "2.0.0",
+  "run_timestamp_utc": "2026-11-24T10:02:02+00:00",
+  "documents_in_inventory": 85,
+  "documents_extracted": 85,
+  "collections_present": [
+    "ahmed",
+    "assignment1",
+    "jeromi"
+  ],
+  "supported_files": 85,
+  "unsupported_files": 0,
+  "empty_extractions": 0,
+  "very_short_extractions": 2,
+  "exact_duplicate_groups": 0,
+  "near_duplicate_pairs": 0,
+  "cleaning_rules": [
+    "Unicode NFKC normalisation",
+    "Normalise CRLF/CR line endings to LF",
+    "Join alphabetic word fragments split by hyphen immediately before a line break",
+    "Remove standalone page-number lines matching the narrow page-number regex",
+    "Collapse repeated spaces/tabs within lines",
+    "Reduce 3+ consecutive newlines to 2",
+    "Preserve case, numbers, punctuation, bullets, headings, references and recommendation identifiers"
+  ],
+  "ocr_performed": false,
+  "images_extracted": false,
+  "automatic_reference_removal": false,
+  "master_csv": "/content/drive/MyDrive/P3_NLP/mental_health_corpus/outputs/04_corpus_master.csv"
+}

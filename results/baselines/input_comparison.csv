@@ -1,0 +1,7 @@
+task,input,config_id,ap_mean,ap_std,chance_ap,default_f1_mean,tuned_f1_mean,tuned_recall_mean,tuned_precision_mean
+hallucination,Q,hallucination|Q|minilm|svm|smote,0.1555,0.0513,0.0625,0.1038,0.1352,0.48,0.0792
+hallucination,QR,hallucination|QR|s_pubmedbert|svm|smote,0.1946,0.0382,0.0625,0.2559,0.1854,0.3,0.1404
+hallucination,R,hallucination|R|glove|lr|weights,0.1082,0.0343,0.0625,0.0726,0.1139,0.34,0.0699
+omission,Q,omission|Q|bge_small|svm|weights,0.3819,0.0918,0.0562,0.3093,0.311,0.4556,0.2538
+omission,QR,omission|QR|biolord|lr|weights,0.2969,0.0764,0.0562,0.3307,0.2593,0.3222,0.2667
+omission,R,omission|R|biolord|lr|weights,0.2385,0.0534,0.0562,0.3466,0.2435,0.4333,0.1735

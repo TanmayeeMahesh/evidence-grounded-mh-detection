@@ -1,0 +1,18 @@
+{
+  "omission_chunking": "STRUCT",
+  "hallucination_chunking": "STRUCT",
+  "omission_system": "bm25_minimal",
+  "hallucination_system": "bm25_domain",
+  "hallucination_form": "claim",
+  "omission_form": "question",
+  "omission_k": 20,
+  "hallucination_k": 20,
+  "reference_judgments": "human only",
+  "agreement": {
+    "note": "no LLM pre-annotation"
+  },
+  "judged@10": {
+    "hallucination": 0.046,
+    "omission": 0.058
+  }
+}

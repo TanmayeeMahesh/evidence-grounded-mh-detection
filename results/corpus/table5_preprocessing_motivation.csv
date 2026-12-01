@@ -1,0 +1,8 @@
+,0
+"tokens with attached punctuation (e.g. 'depression,')",37275
+case variants (e.g. Depression/depression),2982
+"dotted codes split by split('.') (1.3.20, 0.5)",1305
+"hyphenated compounds (self-harm, follow-up)",3375
+"dose expressions (20 mg, 0.5mg)",7
+negation words (not/no/never/without),1754
+"lines without a full stop (headings, bullets)",13806
