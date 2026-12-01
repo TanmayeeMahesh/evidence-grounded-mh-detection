@@ -6,7 +6,7 @@ We built the full pipeline: a dataset of real user questions with LLM answers, t
 
 > **Result in one line:** text-only classifiers detected errors at 3.5–4× chance on held-out data; adding retrieved evidence gave **no gain** (identical to random evidence), and the component experiments show why.
 
-*Team project, DATA403 Natural Language Processing (2026): Tanmayee K M, Jeromi, Ahmed.*
+
 
 ---
 
